@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proclip Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="icons/logo.png" alt="Proclip Studio Logo" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover;">
+        <h1>Proclip Studio <span id="premiumBadge" class="premium-badge" style="display:none">Premium</span></h1>
+      </div>
+    </header>
+
+    <!-- Loading View -->
+    <div id="loadingView" class="view active">
+      <div class="card" style="text-align: center; padding: 40px;">
+        <div class="loader"></div>
+        <p style="margin-top: 16px; color: var(--text-muted);">Syncing account...</p>
+      </div>
+    </div>
+
+    <!-- Login View -->
+    <div id="loginView" class="view">
+      <div class="card">
+        <p class="subtitle">Sign in to access premium features</p>
+        
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="name@company.com">
+        </div>
+        
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="••••••••">
+        </div>
+
+        <button id="loginBtn" class="btn btn-primary">Login</button>
+        
+        <div style="margin: 16px 0; text-align: center; color: var(--text-muted); font-size: 0.8rem;">OR</div>
+        
+        <button id="googleLoginBtn" class="btn btn-google">
+          <img src="https://www.google.com/favicon.ico" width="16" height="16" alt="Google">
+          Sign in with Google
+        </button>
+
+        <div id="loginError" class="error-message"></div>
+      </div>
+    </div>
+
+    <!-- App Main Menu -->
+    <div id="appView" class="view">
+      <div class="menu-grid">
+        <div id="menuScrapper" class="menu-card">
+          <div class="menu-icon">🔍</div>
+          <h3>Scrapper</h3>
+          <p>Extract links from social platforms</p>
+        </div>
+        <div id="menuSubmit" class="menu-card">
+          <div class="menu-icon">📝</div>
+          <h3>Submit Form</h3>
+          <p>Bulk upload links to Google Forms</p>
+        </div>
+        <div id="menuWebsite" class="menu-card">
+          <div class="menu-icon">🌐</div>
+          <h3>Visit Website</h3>
+          <p>Create & upload clips on web/mobile</p>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn btn-logout" style="margin-top: 20px;">Logout</button>
+    </div>
+
+    <!-- Scrapper Settings View -->
+    <div id="scrapperView" class="view">
+      <div class="card">
+        <div class="view-header">
+          <button id="backToMenu1" class="btn-back">← Back</button>
+          <h2>Scrapper Settings</h2>
+        </div>
+        
+        <p class="subtitle" style="margin-bottom: 20px;">Enable/Disable scraper buttons on websites:</p>
+        
+        <div class="toggle-group">
+          <div class="toggle-item">
+            <span>YouTube</span>
+            <label class="switch">
+              <input type="checkbox" id="toggleYoutube" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="toggle-item">
+            <span>Instagram</span>
+            <label class="switch">
+              <input type="checkbox" id="toggleInstagram" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="toggle-item">
+            <span>TikTok</span>
+            <label class="switch">
+              <input type="checkbox" id="toggleTiktok" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="toggle-item">
+            <span>Facebook</span>
+            <label class="switch">
+              <input type="checkbox" id="toggleFacebook" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="premium-notice">
+          <span class="star-icon">⭐</span>
+          <span>Premium access active</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Form View -->
+    <div id="submitView" class="view">
+      <div class="card">
+        <div class="view-header">
+          <button id="backToMenu2" class="btn-back">← Back</button>
+          <h2>Submit Form</h2>
+        </div>
+
+        <div class="form-group">
+          <label>Google Form URL</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="formUrl" placeholder="https://forms.gle/...">
+            <button id="fetchFieldsBtn" class="btn btn-secondary" style="width: auto; padding: 0 12px;">Fetch</button>
+            <button id="resetFormBtn" class="btn btn-text" style="width: auto; padding: 0 8px; font-size: 0.75rem;">Reset</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <label style="margin-bottom: 0;">Video Links (Paste from Sheet)</label>
+            <button id="copyBtn" class="btn-text">Copy All</button>
+          </div>
+          <textarea id="linksArea" placeholder="Paste your links here (one per line)..."></textarea>
+        </div>
+
+        <div id="dynamicFieldsContainer" class="dynamic-fields-section">
+          <!-- Fields will be injected here -->
+          <p class="subtitle" style="margin: 0; font-style: italic;">Enter a Form URL and click Fetch to see fields.</p>
+        </div>
+
+        <p id="fetchStatus" style="font-size:0.8rem; color: var(--text-muted); margin-top: 8px; min-height: 18px;"></p>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button id="submitBtn" class="btn btn-primary">Start Bulk Submission</button>
+          <button id="stopSubmitBtn" class="btn btn-danger" style="display:none">Stop</button>
+        </div>
+
+        <!-- Progress Tracking -->
+        <div id="progressSection" class="progress-container" style="display:none">
+          <div class="status-text">
+            <span>Progress</span>
+            <span id="progressCount">0/0</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div id="statusMessage" class="status-text" style="font-size: 0.7rem;">Ready</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premium Required View -->
+    <div id="premiumView" class="view">
+      <div class="card" style="text-align: center;">
+        <h2 style="color: #fbbf24; margin-bottom: 16px;">⭐ Upgrade Required</h2>
+        <p class="subtitle">Please upgrade to premium to access the Scrapper and Submit Form features.</p>
+        <button id="refreshPremiumBtn" class="btn btn-primary" style="margin-top: 20px;">I have Premium (Refresh)</button>
+        <button id="logoutBtnPremium" class="btn btn-logout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
