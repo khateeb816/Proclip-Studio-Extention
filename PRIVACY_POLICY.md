@@ -11,7 +11,7 @@ Proclip Studio ("we", "our", or "us") is committed to protecting your privacy. T
 ## 2. Permissions We Request
 - **Identity**: Required to authenticate users and manage access to premium features securely.
 - **Storage**: Used to save your local settings, such as which platforms are enabled for link collection.
-- **ActiveTab & Scripting**: Used to read public video links on the current page when you click the "Start" button.
+- **Content Scripts**: Used to read public video links on the supported platforms when you initiate the process.
 - **Host Permissions**: Limited only to the platforms you collect links from (YouTube, TikTok, Facebook, Instagram) and Google Forms (for you to submit your collected links).
 
 ## 3. How We Use Your Information
