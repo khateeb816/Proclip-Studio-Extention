@@ -333,13 +333,43 @@ async function checkAuthState() {
       loadSavedForm();
       const view = lastView && REMEMBERED_VIEWS.includes(lastView) ? lastView : 'appView';
       showView(view);
+      
+      // Silently verify premium status in the background
+      verifyPremiumStatusSilent(authToken);
     } else {
       showView('premiumView');
       premiumBadge.style.display = 'none';
+      verifyPremiumStatusSilent(authToken); // Double check just in case they were upgraded
     }
   } else {
     showView('loginView');
     premiumBadge.style.display = 'none';
+  }
+}
+
+// Silently verify premium status and update UI if it changed
+async function verifyPremiumStatusSilent(token) {
+  try {
+    const data = await authenticateWithBackend({ token });
+    const currentlyPremium = data.isPremium === true;
+    
+    // Check if status changed
+    const stored = await chrome.storage.local.get(['isPremium']);
+    if (stored.isPremium !== currentlyPremium) {
+      await chrome.storage.local.set({ isPremium: currentlyPremium });
+      if (currentlyPremium) {
+        premiumBadge.style.display = 'inline-block';
+        showView('appView');
+      } else {
+        premiumBadge.style.display = 'none';
+        showView('premiumView');
+      }
+    }
+  } catch (error) {
+    // If the token is invalid or session expired, log them out
+    if (error && error.message && (error.message.toLowerCase().includes('expired') || error.message.toLowerCase().includes('invalid'))) {
+      handleLogout();
+    }
   }
 }
 
